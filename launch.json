@@ -1,0 +1,10 @@
+{
+  "kind": "evm_contracts",
+  "contracts": [
+    {
+      "contract": "TimeLockMerkleDropH20",
+      "constructorArgs": []
+    }
+  ],
+  "notes": "TimeLockMerkleDropH20 (TLMD20) records one claim per index on Sepolia. Claims open at 13:00 UTC on 31 December 2026 and close at 13:00 UTC on 1 January 2027. The contract fixes the Merkle root, claim window and owner in its code. Claims mint no tokens, transfer no assets and incur no protocol fees. Only the fixed owner can sweep ETH at or after expiry."
+}
