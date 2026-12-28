@@ -6,5 +6,5 @@
       "constructorArgs": []
     }
   ],
-  "notes": "TimeLockMerkleDropH20 (TLMD20) records one claim per index on Sepolia. Claims open at 13:00 UTC on 31 December 2026 and close at 13:00 UTC on 1 January 2027. The contract fixes the Merkle root, claim window and owner in its code. Claims mint no tokens, transfer no assets and incur no protocol fees. Only the fixed owner can sweep ETH at or after expiry."
+  "notes": "TimeLockMerkleDropH20 (TLMD20) records one claim per index on Sepolia. Claims open at 13:00 UTC on 31 December 2026 (UNLOCK_AT 1798722000) and close at 13:00 UTC on 1 January 2027 (EXPIRES_AT 1798808400). The contract has no constructor arguments: it fixes DROP_HOUR 20, the Merkle root 0xd6eaf8d2ae46faa767fe2d207e521857f598af24b0fc3979da7c368142b8d74a, the claim window and the owner 0x293a101C65A367263141E0F354f1c6fCD190CEf3 (the launch owner, not the factory) in its code. A claim needs a leaf with a nonempty proof that verifies against the root; an empty proof is rejected, so the tree needs at least two leaves. Leaves are opaque and not bound to the caller or index. Claims mint no tokens, transfer no assets and incur no protocol fees. There is no pause, proxy or upgrade. Only the fixed owner can sweep ETH at or after expiry."
 }
