@@ -69,16 +69,19 @@ contract TimeLockMerkleDropH20 is ReentrancyGuard {
     }
 
     /// @dev The supplied leaf is opaque. It is not bound to the caller or index.
-    /// With an empty proof, OpenZeppelin accepts exactly MERKLE_ROOT as the leaf.
+    /// With an empty proof, OpenZeppelin accepts exactly MERKLE_ROOT as the leaf, so this
+    /// view returns true for the public root. claim() does not accept that case.
     function verifyLeaf(bytes32 leaf, bytes32[] calldata proof) public pure returns (bool) {
         return MerkleProof.verify(proof, MERKLE_ROOT, leaf);
     }
 
+    /// @dev An empty proof is rejected: it only verifies the public MERKLE_ROOT itself, which
+    /// proves no knowledge of the tree. A claim needs at least one sibling hash.
     function claim(uint256 index, bytes32 leaf, bytes32[] calldata proof) external {
         if (block.timestamp < UNLOCK_AT) revert NotYetUnlocked();
         if (block.timestamp >= EXPIRES_AT) revert DropExpired();
         if (isClaimed(index)) revert AlreadyClaimed();
-        if (!verifyLeaf(leaf, proof)) revert InvalidProof();
+        if (proof.length == 0 || !verifyLeaf(leaf, proof)) revert InvalidProof();
 
         // The expiry check bounds the timestamp well below the uint64 limit.
         uint64 claimedAt = uint64(block.timestamp);
